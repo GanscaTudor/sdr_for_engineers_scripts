@@ -1,0 +1,31 @@
+clc
+clear
+
+t = 0:70;
+T = 20;
+sinus = sin(1/T*2*pi*t);
+ramp = linspace(0,3.5,length(t));
+subplot(2,2,1);
+input_signal = sinus + ramp - 0.7;
+plot(input_signal,'-o');grid;
+xlim([10 70]);
+
+tfiltru = 0:30;
+T = 60;
+lpf_signal = 0.05*sin(1/T*2*pi*tfiltru);
+plot(input_signal,'-o');grid;
+
+function conv = simple_conv(f, g)
+    F = [f, zeros(1, length(g))];
+    G = [g, zeros(1,length(f))];
+    
+    for i=1:length(g)+length(f)-1
+        C(i)=0;
+        for j=1:length(f)
+            if(i-j+1>0)
+                C(i)=C(i)+F(j)*G(i-j+1);
+            end
+        end
+    end
+    out = C;
+end
